@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Work Immersion Journey</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --maroon:#4b0f0f;
+      --maroon-2:#6b1f1f;
+      --gold:#d9b46a;
+      --cream:#f3ebdf;
+      --max-width:1100px;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--maroon) 0%, #3a0c0c 50%, #250707 100%);
+      color:var(--cream);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:40px;
+    }
+    .site { max-width: var(--max-width); margin: 28px auto; padding: 20px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo img{ width:64px; height:64px; border-radius:8px; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,.5); }
+    .site-title{ font-family:"Playfair Display", serif; color:var(--gold); font-size:20px; line-height:1; }
+    nav ul{ list-style:none; padding:0; margin:0; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+    nav a{ color:var(--gold); text-decoration:none; padding:6px 10px; border-radius:8px; font-weight:600; }
+    nav a:hover{ background: rgba(217,180,106,0.12); }
+
+    .hero{ margin-top:18px; background:linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35)); padding:30px; border-radius:var(--radius); display:grid; grid-template-columns: 1fr 320px; gap:24px; align-items:center; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .hero h1{ margin:0; color:var(--gold); font-family:"Playfair Display", serif; font-size:44px; letter-spacing:0.5px; }
+    .hero p{ margin:14px 0 0 0; color:var(--cream); opacity:0.95; max-width:760px; }
+    .profile-card{ background:linear-gradient(180deg, rgba(217,180,106,0.06), rgba(0,0,0,0.08)); padding:14px; border-radius:10px; text-align:center; border:2px solid rgba(217,180,106,0.08); }
+    .profile-card img{ width:100%; height:auto; border-radius:8px; display:block; margin-bottom:10px; object-fit:cover; }
+    .profile-card .name{ color:var(--gold); font-weight:700; }
+    .meta { color:var(--cream); font-size:14px; opacity:0.95; }
+
+    main{ margin-top:20px; display:grid; gap:20px; }
+    .card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .section-title{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .section-title h2{ margin:0; color:var(--gold); font-family:"Playfair Display", serif; font-size:28px; }
+
+    .two-col{ display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start; }
+    .about p{ margin:0 0 12px 0; color:var(--cream); opacity:0.95; text-align:justify; }
+    .info-list{ font-size:14px; margin:12px 0; }
+    .info-list strong{ color:var(--gold); }
+    .map-embed{ background:#fff; color:#000; border-radius:8px; overflow:hidden; min-height:200px; display:flex; align-items:center; justify-content:center; font-size:14px; padding:8px; }
+    .gallery{ display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+    .gallery img{ width:100%; height:160px; object-fit:cover; border-radius:8px; display:block; }
+
+    /* Journal day layout with image */
+    .journal-entries { margin-top:12px; display:grid; gap:14px; }
+    .journal-day {
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap:14px;
+      align-items:start;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.03), rgba(255,255,255,0.01));
+    }
+    .journal-day .img-wrap{ width:100%; }
+    .journal-day img.journal-img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:8px;
+      display:block;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .journal-day h3{ margin:0 0 6px 0; color:var(--gold); font-size:18px; }
+    .journal-day p{ margin:0; color:var(--cream); opacity:0.95; text-align:justify; font-size:14px; }
+
+    /* small caption */
+    .caption { margin-top:6px; font-size:12px; color:rgba(243,235,223,0.85); opacity:0.9; }
+
+    @media (max-width:880px){
+      .journal-day{ grid-template-columns: 1fr; }
+      .journal-day img.journal-img{ height:200px; }
+      .hero { grid-template-columns: 1fr 260px; }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+    @media (max-width:560px){
+      .hero h1{ font-size:32px; }
+      nav ul{ gap:10px; }
+      .logo img{ width:54px;height:54px; }
+    }
+
+    footer{ margin-top:26px; color:var(--cream); opacity:0.9; font-size:13px; text-align:center; padding-top:8px; }
+
+  </style>
+</head>
+<body>
+  <div class="site">
+
+    <!-- HEADER / NAV -->
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="STEC_LOGO.jpg" alt="Science and Technology Education Center Logo">
+        </div>
+        <div>
+          <div class="site-title">Science and Technology Education Center</div>
+          <div style="font-size:12px; color:var(--cream);opacity:0.9;">Work Immersion Portfolio</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#locate">Locate us</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Hero banner">
+      <div>
+        <h1>My Work Immersion Journey</h1>
+        <p>
+          This portfolio documents my 80-hour Work Immersion at Basak Barangay Hall in Lapu-Lapu City (Nov. 17 – Dec. 4, 2025). It highlights the tasks I did, the skills I learned while assisting the community, and reflections about how this experience shaped my readiness for future responsibilities.
+        </p>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <img src="VILLAMOR_PROFILE.jpg" alt="Profile Photo">
+        <div class="name">Francis Ace D. Villamor</div>
+        <div class="meta">Grade 12 · STEM · Age 18</div>
+      </aside>
+    </section>
+
+    <main>
+
+      <!-- ABOUT -->
+      <section id="about" class="card two-col about">
+        <div>
+          <div class="section-title"><h2>About me</h2></div>
+
+          <p>
+            I am Francis Ace D. Villamor, an 18-year-old Grade 12 STEM student. As part of my senior high school requirements, I completed an 80-hour Work Immersion at Basak Barangay Hall in Lapu-Lapu City from November 17 to December 4, 2025. This immersion allowed me to step into a real workplace and directly serve the community while gaining practical administrative experience.
+          </p>
+
+          <p>
+            During my immersion, I was assigned to encode barangay clearances, ensuring accuracy and proper record-keeping. I was also tasked with accommodating clients at the front desk—greeting visitors, guiding them through procedures, and helping them before they entered the office. Additionally, I took part in preparing and decorating the office for community events, including a role as a Christmas theme decorator.
+          </p>
+
+          <p>
+            This experience taught me the value of attention to detail, clear communication, and public service. I developed stronger discipline and confidence from interacting with residents and handling official documents. These lessons not only improved my office skills but also deepened my appreciation for community-centered work and made me more prepared for future opportunities.
+          </p>
+        </div>
+
+        <aside>
+          <div class="card" style="padding:12px;">
+            <h3 style="margin:0 0 8px 0; color:var(--gold); font-family:'Playfair Display',serif;">Immersion Details</h3>
+            <div class="info-list"><strong>Place:</strong> Basak Barangay Hall (Brgy. Basak, Lapu-Lapu City, Cebu)</div>
+            <div class="info-list"><strong>Dates:</strong> Nov. 17 — Dec. 4, 2025</div>
+            <div class="info-list"><strong>Total Hours:</strong> 80 hours</div>
+
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04); margin:10px 0;">
+
+            <div style="font-size:14px; color:var(--cream); opacity:0.95;">
+              <strong>Main tasks:</strong>
+              <ul style="margin:8px 0 0 16px;">
+                <li>Encoding barangay clearances</li>
+                <li>Client accommodation at front desk</li>
+                <li>Office decoration (Christmas theme)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <img src="received_4044408589156129.jpeg" alt="Immersion photo placeholder" style="width:100%;border-radius:8px; display:block; object-fit:cover;">
+          </div>
+        </aside>
+      </section>
+
+      <!-- INTRODUCTION -->
+      <section class="card" id="introduction">
+        <div class="section-title"><h2>Introduction</h2></div>
+
+        <p style="color:var(--cream); opacity:0.95; text-align:justify;">
+          This portfolio showcases my Work Immersion experience at Basak Barangay Hall, Brgy. Basak, Lapu-Lapu City, Cebu. I spent a total of 80 hours performing tasks that helped me understand basic administrative operations and community service procedures. Throughout the immersion, I observed and assisted with daily workflows that are essential in local government offices.
+        </p>
+
+        <p style="color:var(--cream); opacity:0.95; text-align:justify;">
+          The pages that follow highlight specific activities I assisted with, the software and record-keeping methods I used, and the lessons I learned from staff mentors. Beyond documenting tasks, this portfolio is a reflection of personal growth — the discipline, patience, and communication skills I developed during my immersion.
+        </p>
+      </section>
+
+      <!-- MAP -->
+      <section id="locate" class="card">
+        <div class="section-title"><h2>Locate us</h2></div>
+
+        <div style="display:grid; grid-template-columns: 1fr 320px; gap:16px;">
+          <div class="map-embed">
+            <div style="text-align:center;">
+              <div style="font-weight:700; color:var(--maroon-2); margin-bottom:8px;">Basak Barangay Hall</div>
+              <div style="color:#222; font-size:14px;">Brgy. Basak, Lapu-Lapu City, Cebu</div>
+              <div style="margin-top:12px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Basak+Barangay+Hall+Lapu-Lapu+City+Cebu"
+                   target="_blank" rel="noopener"
+                   style="display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; background:var(--gold); color:var(--maroon); font-weight:700; margin-top:8px;">
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card" style="padding:12px;">
+              <strong style="color:var(--gold);">Address</strong>
+              <div style="margin-top:6px; color:var(--cream); opacity:0.95; font-size:14px;">
+                Basak Barangay Hall<br>Brgy. Basak, Lapu-Lapu City, Cebu
+              </div>
+            </div>
+
+            <div class="card" style="padding:12px;">
+              <strong style="color:var(--gold);">Contact (example)</strong>
+              <div style="margin-top:8px; color:var(--cream); font-size:14px;">
+                Phone: (insert number)<br>
+                Email: (insert email)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNAL -->
+<section id="journal" class="card">
+  <div class="section-title"><h2>Journal / Daily Entries</h2></div>
+
+  <!-- Day 1 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 1</h3>
+    <p style="text-align:justify;">
+      On my first day of immersion, I was assigned to encode barangay clearances, which helped me understand 
+      the importance of accuracy and attention to detail in handling official documents. I learned that 
+      even small errors can affect residents’ records, which pushed me to be more careful in checking 
+      information before finalizing anything.
+    </p>
+
+    <!-- Image -->
+    <img src="received_1404501637754276.jpeg" alt="Day 1 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 2 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 2</h3>
+    <p style="text-align:justify;">
+      I continued encoding barangay clearances, becoming faster and more efficient. This day taught me time 
+      management and the value of consistency in repetitive tasks. I learned to verify unclear details to ensure 
+      accuracy and prevent mistakes.
+    </p>
+
+    <img src="received_1538004650579524.jpeg" alt="Day 2 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 3 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 3</h3>
+    <p style="text-align:justify;">
+      I assisted both in encoding and in answering residents’ questions. This strengthened my communication skills 
+      and patience. I gained appreciation for people who handle frontline services daily.
+    </p>
+
+    <img src="received_686182554342253.jpeg" alt="Day 3 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 4 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 4</h3>
+    <p style="text-align:justify;">
+      My job was to accommodate clients at the front desk. I learned to stay calm, approachable, and confident. 
+      This taught me that first impressions influence how residents feel when entering the office.
+    </p>
+
+    <img src="received_1029844312620695.jpeg" alt="Day 4 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 5 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 5</h3>
+    <p style="text-align:justify;">
+      I became more confident handling clients during peak hours. This improved my professionalism and taught me 
+      how to listen carefully before giving instructions.
+    </p>
+
+    <img src="received_2229045754250971.jpeg" alt="Day 5 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 6 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 6</h3>
+    <p style="text-align:justify;">
+      I assisted multiple clients at once and learned to stay calm and organized. This strengthened my teamwork and 
+      improved my customer service skills.
+    </p>
+
+    <img src="received_1377248573878874.jpeg" alt="Day 6 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 7 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 7</h3>
+    <p style="text-align:justify;">
+      I was assigned to help make Christmas-themed decorations. I collaborated with classmates and realized that 
+      creativity is also a valuable workplace skill.
+    </p>
+
+    <img src="received_3215586981935025.jpeg" alt="Day 7 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 8 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 8</h3>
+    <p style="text-align:justify;">
+      We participated in a CPR awareness campaign and performed several life-saving skills including the CPR itself. This taught us that in any moment, we can save someones lives. 
+    </p>
+
+    <img src="received_1226843565573633.jpeg" alt="Day 8 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 9 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 9</h3>
+    <p style="text-align:justify;">
+      I improved and finalized more decorations, learning resourcefulness and patience. I discovered how meaningful 
+      small efforts are in uplifting community spaces.
+    </p>
+
+    <img src="received_1171400781277362.jpeg" alt="Day 9 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- Day 10 -->
+  <div class="journal-entry">
+    <h3 style="color:var(--gold);">Day 10</h3>
+    <p style="text-align:justify;">
+      We completed all office decorations, making the environment festive and welcoming. I learned the value of 
+      finishing tasks with pride and quality. After the work, we had our Immersion Culminating.
+    </p>
+
+    <img src="received_4044408589156129 (1).jpeg" alt="Day 10 Documentation" 
+      style="width:100%;margin-top:8px;border-radius:8px;">
+  </div>
+
+  <!-- KEY LEARNINGS -->
+<section class="card" id="learnings" style="margin-top:22px;">
+  <div class="section-title"><h2>Key Learnings</h2></div>
+
+  <ul style="color:var(--cream); opacity:0.95; line-height:1.6; padding-left:20px;">
+    <li>Improved my communication skills while assisting clients at the front desk.</li>
+    <li>Learned to encode and handle official documents with responsibility and accuracy.</li>
+    <li>Developed discipline through time management and task prioritization.</li>
+    <li>Strengthened confidence in interacting with different people in the community.</li>
+    <li>Understood the value of teamwork in government office operations.</li>
+  </ul>
+</section>
+
+
+<!-- GALLERY SECTION -->
+<section class="card" id="gallery" style="margin-top:22px;">
+  <div class="section-title"><h2>Gallery Documentation</h2></div>
+
+  <p style="color:var(--cream); opacity:0.95;">A glimpse of my Work Immersion experience.</p>
+
+  <div class="gallery" style="margin-top:14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px;">
+    <img src="received_859383996551376.jpeg" alt="Documentation 1">
+    <img src="received_752596091188048.jpeg" alt="Documentation 2">
+    <img src="received_835152055978899.jpeg" alt="Documentation 3">
+    <img src="received_4044408589156129 (1).jpeg" alt="Documentation 4">
+    <img src="received_855746943769078.jpeg" alt="Documentation 5">
+    <img src="received_747834958335238.jpeg" alt="Documentation 6">
+    <img src="received_836745168986173.jpeg" alt="Documentation 7">
+    <img src="received_1480183763054303 (1).jpeg" alt="Documentation 8">
+    <img src="received_2229045754250971.jpeg" alt="Documentation 9">
+    <img src="received_1389171162787489.jpeg" alt="Documentation 10">
+  </div>
+</section>
+
+
+<!-- IMMERSION VIDEO -->
+<section class="card" id="video" style="margin-top:22px;">
+  <div class="section-title"><h2>Immersion Video</h2></div>
+
+  <video controls style="width:100%; border-radius:12px; margin-top:10px;">
+    <source src="https://youtu.be/embed/Ria8p15EGzg" type="video/mp4">
+  </video>
+</section><!-- IMMERSION VIDEO SECTION -->
+<section class="card" id="immersion-video" style="margin-top:20px;">
+  <div class="section-title">
+    <h2>Immersion Video</h2>
+  </div>
+
+  <p style="color:var(--cream); opacity:0.95; margin-bottom:12px;">
+    This video highlights my Work Immersion experience, documenting the tasks, teamwork, and activities we completed throughout our time at Basak Barangay Hall.
+  </p>
+
+  <div style="
+      position:relative; 
+      padding-bottom:56.25%; 
+      height:0; 
+      overflow:hidden; 
+      border-radius:12px; 
+      box-shadow:0 8px 20px rgba(0,0,0,0.45);
+  ">
+    <iframe
+      src="https://www.youtube.com/embed/Ria8p15EGzg"
+      title="Immersion Video"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:12px;">
+    </iframe>
+  </div>
+</section>
+
+
+
+<!-- REFLECTION SECTION -->
+<section class="card" id="reflection" style="margin-top:22px;">
+  <div class="section-title"><h2>Reflection</h2></div>
+
+  <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;">
+    <img src="received_835152055978899.jpeg"
+         alt="My photo"
+         style="width:200px; height:200px; object-fit:cover; border-radius:12px;">
+
+    <p style="color:var(--cream); opacity:0.95; text-align:justify; margin:0;">
+      My Work Immersion experience at Basak Barangay Hall has been one of the most meaningful 
+      and eye‑opening parts of my senior high school journey. 
+      Working with real office staff taught me how important accuracy, respect, and professionalism are 
+      in a government workplace. I learned that even simple tasks like encoding documents or assisting 
+      clients can have a big impact on residents who rely on barangay services every day.
+      <br><br>
+      Through this immersion, I realized that serving the community requires patience, responsibility, 
+      and empathy. I grew more confident in communicating with different people, handling tasks 
+      independently, and contributing to a team. This experience strengthened not only my skills 
+      but also my appreciation for public service. It has prepared me emotionally, mentally, and 
+      professionally for the challenges I will face in the future.
+    </p>
+  </div>
+</section>
+
+
+<!-- IMMERSION WORKMATES -->
+<section class="card" id="workmates" style="margin-top:22px;">
+  <div class="section-title"><h2>Immersion Workmates</h2></div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;">
+
+    <!-- TEMPLATE: Duplicate and replace filenames -->
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="VILLAMOR.png" alt="Ace Villamor"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Francis Ace D. Villamor</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="ALBURO.png" alt="Jayneil Alburo"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Jayneil T. Alburo</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="MARTINEZ.JPG" alt="Alaiza Martinez"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Alaiza Zyrill B. Martinez</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="JOSOL, VINCENT.png" alt="Vincent Josol"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Vincent Benedict E. Josol</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="BERGONIA.png" alt="Marc Benson Bergonia"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Marc Benson Dominique C. Bergonia</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="AMORA.png" alt="Manuel Amora"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Manuel Dane C. Amora</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="IGOY.png" alt="JenJen Igoy"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>JenJen Faith G. Igoy</strong></div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:10px;">
+      <img src="JUMAO-AS.JPG" alt="Imei Jumao-as"
+           style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+      <div style="color:var(--cream);"><strong>Imei Czandra Janna Adelle B. Jumao-as</strong></div>
+    </div>
+
+  </div>
+</section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Francis Ace D. Villamor — Work Immersion Portfolio · Built with ❤️
+    </footer>
+
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth nav scrolling
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Optional: keyboard accessibility — open focused image link with Enter
+    document.querySelectorAll('.img-wrap a').forEach(a=>{
+      a.setAttribute('tabindex','0');
+    });
+  </script>
+</body>
+</html>
